@@ -4,9 +4,12 @@ Welcome to the landing page for the Preview implementation of C# Nullable Refere
 
 The preview is a Visual Studio Extension (VSIX) that installs on top of Visual Studio 2017 15.3 or later.
 
+* [Installation instructions](#installation-instructions)
+* [Known issues](#known-issues)
+* [Frequently asked questions](#frequently-asked-questions)
 
 ## Installation instructions
 
-## Known limitations
+## Known issues
 
 ## Frequently asked questions
