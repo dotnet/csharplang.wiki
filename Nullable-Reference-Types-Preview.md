@@ -20,7 +20,7 @@ The preview is a Visual Studio Extension (VSIX) that installs on top of Visual S
 
 ## Feedback
 
-Please write up your thoughts and send them to us at this Microsoft email address:
+Please write up your thoughts and send them to us at this Microsoft email address: [nullable@microsoft.com](mailto:nullable@microsoft.com).
 
 We use email so that your feedback is a conversation between you and us at Microsoft. Community discussion is great, but can happen elsewhere. We don't want to distract from understanding what you like and don't like about this feature, and what changes you'd like to see. It is very likely that we will reply with follow-up questions.
 
