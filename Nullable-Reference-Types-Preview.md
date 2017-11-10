@@ -13,10 +13,47 @@ The preview is a Visual Studio Extension (VSIX) that installs on top of Visual S
 * [Frequently asked questions](#frequently-asked-questions)
 
 ## Installation instructions
+_Install is available Visual Studio version 15.5 only. Installing on other versions is not supported currently._
 
 
 
 ## Known issues
+Method type inference uses declared nullability rather inferred nullability.
+```c#
+static T F<T>(T t) => t;
+
+string? str = "";
+int n = F(str).Length; // warning maybe null
+```
+Array initializers use declared nullability rather than inferred nullability.
+```c#
+string? str = "";
+var array = new[] { str }; // string?[]
+int n = array[0].Length; // warning maybe null
+```
+Intellisense displays declared nullability rather than inferred nullability.
+```c#
+static int Length(string? str)
+{
+    return str == null ? 0 : str.Length;
+}
+```
+Nullability mismatch is not reported for all conversions.
+```c#
+string? str = null;
+(int?, string) pair = (str?.Length, str); // no warning for Item2
+```
+Nullable co- and contra-variance is not supported.
+```c#
+static int Count(IEnumerable<string?> strs) { ... }
+static bool Compare(string a, string b, IComparer<string> comparer) { ... }
+Count(new[] { "Hello", "World!" });
+Compare("Hello", "World!", Comparer<string?>.Default);
+```
+Array co-variance is not supported.
+```c#
+string?[] array = new[] { "Hello", "World!" };
+```
 
 ## Feedback
 
