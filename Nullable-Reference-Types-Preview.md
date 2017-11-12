@@ -61,6 +61,15 @@ The extension should be installed.
 The extension should be uninstalled.
 
 ## Known issues
+* The feature is tied to the C# language version and is always enabled with default or version of the preview compiler (C# 8.0). To disable the feature use an explicit language version (e.g.: `csc -langversion:7.2 ...`).
+
+* Intellisense displays declared nullability rather than inferred nullability.
+```c#
+static int Length(string? str)
+{
+    return str == null ? 0 : str.Length;
+}
+```
 * Method type inference uses declared nullability rather inferred nullability.
 ```c#
 static T F<T>(T t) => t;
@@ -73,13 +82,6 @@ int n = F(str).Length; // warning maybe null
 string? str = "";
 var array = new[] { str }; // string?[]
 int n = array[0].Length; // warning maybe null
-```
-* Intellisense displays declared nullability rather than inferred nullability.
-```c#
-static int Length(string? str)
-{
-    return str == null ? 0 : str.Length;
-}
 ```
 * Nullability mismatch is not reported for all conversions.
 ```c#
@@ -96,6 +98,16 @@ Compare("Hello", "World!", Comparer<string?>.Default);
 * Array co-variance is not supported.
 ```c#
 string?[] array = new[] { "Hello", "World!" };
+```
+* Flow analysis tracks nullability of locals and parameters only within a method. Nullability of members or dotted members are not tracked currently.
+```
+string? MiddleName { get; set; }
+
+void Validate()
+{
+    var middle = MiddleName;
+    if (MiddleName != null && MiddleName.Length == 0) { ... } // warning on Length; use middle instead
+}
 ```
 
 ## Feedback
