@@ -33,14 +33,14 @@ _Install is available Visual Studio version 15.5 only. Installing on other versi
 5. Click Apply and OK
 6. Go to Tools: Extensions and Updates
 
-![tools-extensions-and-updates](https://user-images.githubusercontent.com/10732005/30494782-53f7a5a6-99fe-11e7-9c1f-3b11f4a321d8.png)
+![tools-extensions-and-updates](https://user-images.githubusercontent.com/10732005/32704239-c5480fc6-c7b6-11e7-8819-512d9e5315f4.png)
 
 7. Choose Online: Roslyn Nullable: Roslyn Nullable Reference Types Preview
 8. Click Download and Close
 9. Close Visual Studio
 10. Click Modify on the VSIX Installer that starts automatically
 
-![vsix-installer](https://user-images.githubusercontent.com/10732005/30494890-bb75d504-99fe-11e7-8b3d-61545aa8e5da.png)
+![vsix-installer](https://user-images.githubusercontent.com/10732005/32704240-c56546e0-c7b6-11e7-8d90-1643013baad9.png)
 
 11. After the install completes, click Close
 12. Start Visual Studio
@@ -52,7 +52,7 @@ The extension should be installed.
 2. Go to Tools: Extensions and Updates
 3. Search for Roslyn
 
-![uninstall-extension](https://user-images.githubusercontent.com/10732005/30495242-24e4271a-9a00-11e7-988b-ed71af8ba719.png)
+![uninstall-extension](https://user-images.githubusercontent.com/10732005/32704241-c582a974-c7b6-11e7-8b5d-cdbafae0b645.png)
 
 4. Click Uninstall on Roslyn Nullable Reference Types Preview
 5. Click Close
