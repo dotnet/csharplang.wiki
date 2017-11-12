@@ -61,8 +61,10 @@ The extension should be installed.
 The extension should be uninstalled.
 
 ## Known issues
-* The feature is tied to the C# language version and is always enabled with default or version of the preview compiler (C# 8.0). To disable the feature use an explicit language version (e.g.: `csc -langversion:7.2 ...`).
-
+* The feature is tied to the C# language version and is always enabled with default or version of the preview compiler (C# 8.0). To disable the feature use an explicit language version:
+```
+csc.exe -langversion:7.2 Legacy.cs
+```
 * Intellisense displays declared nullability rather than inferred nullability.
 ```c#
 static int Length(string? str)
@@ -106,7 +108,10 @@ string? MiddleName { get; set; }
 void Validate()
 {
     var middle = MiddleName;
-    if (MiddleName != null && MiddleName.Length == 0) { ... } // warning on Length; use middle instead
+    if (MiddleName != null &&
+        MiddleName.Length == 0) // warning on Length; use middle instead
+    {
+    }
 }
 ```
 
