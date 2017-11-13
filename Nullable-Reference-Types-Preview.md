@@ -67,24 +67,20 @@ The extension should be uninstalled.
 csc.exe -langversion:7.2 Legacy.cs
 ```
 * Intellisense displays declared nullability rather than inferred nullability.
-```c#
-static int Length(string? str)
-{
-    return str == null ? 0 : str.Length;
-}
-```
+![intellisensedeclarednullability](https://user-images.githubusercontent.com/10732005/32752276-6c2589d8-c87d-11e7-8cf2-730fa0a2f919.png)
+
 * Method type inference uses declared nullability rather inferred nullability.
 ```c#
-static T F<T>(T t) => t;
+T F<T>(T t) => t;
 
 string? str = "";
-int n = F(str).Length; // warning maybe null
+int n = F(str).Length; // unnecessary warning: maybe null
 ```
 * Array initializers use declared nullability rather than inferred nullability.
 ```c#
 string? str = "";
-var array = new[] { str }; // string?[]
-int n = array[0].Length; // warning maybe null
+var array = new[] { str }; // string?[] not string[]
+int n = array[0].Length;   // unnecessary warning: maybe null
 ```
 * Nullability mismatch is not reported for all conversions.
 ```c#
@@ -103,7 +99,7 @@ Compare("Hello", "World!", Comparer<string?>.Default);
 string?[] array = new[] { "Hello", "World!" };
 ```
 * Flow analysis tracks nullability of locals and parameters only within a method. Nullability of members or dotted members are not tracked currently.
-```
+```c#
 string? MiddleName { get; set; }
 
 void Validate()
