@@ -15,6 +15,8 @@ The preview is a Visual Studio Extension (VSIX) that installs on top of Visual S
 * [Frequently asked questions](#frequently-asked-questions)
 
 ## Installation instructions
+_Note: The preview is pre-release software. The features and behavior may change without notice. Please use for evaluation purposes only._
+
 _Install is available Visual Studio version 15.5 only. Installing on other versions is not supported currently._
 
 ### Installing
