@@ -17,7 +17,7 @@ The preview is a Visual Studio Extension (VSIX) that installs on top of Visual S
 ## Installation instructions
 _Note: The preview is pre-release software. The features and behavior may change without notice. Please use for evaluation purposes only._
 
-_Install is available Visual Studio version 15.5 only. Installing on other versions is not supported currently._
+_Install is available for Visual Studio version 15.5 only. Installing on other versions is not supported currently._
 
 ### Installing
 1. Start Visual Studio 2017
@@ -26,11 +26,10 @@ _Install is available Visual Studio version 15.5 only. Installing on other versi
 ![tools-options](https://user-images.githubusercontent.com/10732005/30494467-10c33ff8-99fd-11e7-915c-7f8d7b038fdc.png)
 
 3. Click Add and enter:
-
+```
     Name: Roslyn Nullable
-
     URL:  https://dotnet.myget.org/F/roslyn-nonnull/vsix/
-
+```
 4. Use the checkbox at the top to enable or disable automatically updating the extension when Visual Studio is started
 5. Click Apply and OK
 6. Go to Tools: Extensions and Updates
