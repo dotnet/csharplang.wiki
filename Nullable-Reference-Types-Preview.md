@@ -127,7 +127,7 @@ Deconstruction drops nullability.
 var (x, y) = tuple; // (string, string)
 x.ToString();       // no warning
 ```
-Nullability mismatch is not reported for all conversions.
+Nullability mismatch is not reported for tuple element conversions.
 ```c#
 string? str = null;
 (int?, string) pair = (str?.Length, str); // no warning for Item2
