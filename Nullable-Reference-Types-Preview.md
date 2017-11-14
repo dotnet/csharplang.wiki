@@ -13,51 +13,24 @@ The preview is a Visual Studio Extension (VSIX) that installs on top of Visual S
 * [Frequently asked questions](#frequently-asked-questions)
 
 ## Installation instructions
-_Note: The preview is pre-release software. The features and behavior may change without notice. Please use for evaluation purposes only._
+_Please note: The preview is pre-release software. The features and behavior may change without notice. Please use for evaluation purposes only._
 
 _Install is available for Visual Studio version 15.5 only. Installing on other versions is not supported currently._
 
 ### Installing
-1. Start Visual Studio 2017
-2. Go to Tools: Options: Extensions and Updates
+To install the preview, download and extract Roslyn_Nullable_References_Preview.zip, close all instances of Visual Studio, and run .\install.bat from the zip root.
+The script will install experimental versions of the Roslyn extensions for Visual Studio, replacing the existing Roslyn extensions.
+The extensions will be installed to the default hive of Visual Studio.
 
-![tools-options](https://user-images.githubusercontent.com/10732005/30494467-10c33ff8-99fd-11e7-915c-7f8d7b038fdc.png)
+To uninstall the preview, close all instances of Visual Studio, and run .\uninstall.bat from the zip root.
+The script will uninstall the experimental versions of the Roslyn extensions, restoring the original Roslyn extensions.
 
-3. Click Add and enter:
-```
-    Name: Roslyn Nullable
-    URL:  https://dotnet.myget.org/F/roslyn-nonnull/vsix/
-```
-4. Use the checkbox at the top to enable or disable automatically updating the extension when Visual Studio is started
-5. Click Apply and OK
-6. Go to Tools: Extensions and Updates
+_Please note: The extensions are supported on Visual Studio 15.5 only.
+Before upgrading Visual Studio to a later version, uninstall the extensions using the uninstall.bat script._
 
-![tools-extensions-and-updates](https://user-images.githubusercontent.com/10732005/32704239-c5480fc6-c7b6-11e7-8819-512d9e5315f4.png)
+_Installing or uninstalling directly from Visual Studio (or double-clicking on the individual .vsix files) is not supported. There are dependencies between the extensions and the scripts are necessary to ensure the extensions are installed and uninstalled in order._
 
-7. Choose Online: Roslyn Nullable: Roslyn Nullable Reference Types Preview
-8. Click Download and Close
-9. Close Visual Studio
-10. Click Modify on the VSIX Installer that starts automatically
-
-![vsix-installer](https://user-images.githubusercontent.com/10732005/32704240-c56546e0-c7b6-11e7-8d90-1643013baad9.png)
-
-11. After the install completes, click Close
-12. Start Visual Studio
-
-The extension should be installed.
-
-### Uninstalling
-1. Start Visual Studio 2017
-2. Go to Tools: Extensions and Updates
-3. Search for Roslyn
-
-![uninstall-extension](https://user-images.githubusercontent.com/10732005/32704241-c582a974-c7b6-11e7-8b5d-cdbafae0b645.png)
-
-4. Click Uninstall on Roslyn Nullable Reference Types Preview
-5. Click Close
-6. Close Visual Studio
-
-The extension should be uninstalled.
+_The extensions support .NET Framework projects only currently. Support for .NET Core projects should be available soon._
 
 ## Known issues
 The Nullable Reference Types feature is tied to the C# language version and is enabled automatically with the default or latest version of the preview compiler (C# 8.0). To disable the feature use an explicit language version.
