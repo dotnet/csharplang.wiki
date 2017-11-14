@@ -62,11 +62,11 @@ The extension should be installed.
 The extension should be uninstalled.
 
 ## Known issues
-The Nullable Reference Types feature is tied to the C# language version and is always enabled with default or version of the preview compiler (C# 8.0). To disable the feature use an explicit language version:
+The Nullable Reference Types feature is tied to the C# language version and is enabled automatically with the default or latest version of the preview compiler (C# 8.0). To disable the feature use an explicit language version.
 ```
 csc.exe -langversion:7.2 Legacy.cs
 ```
-Intellisense displays declared nullability rather than inferred nullability.
+Intellisense displays the declared nullability rather than the nullability inferred from flow analysis.
 
 ![intellisensedeclarednullability](https://user-images.githubusercontent.com/10732005/32752276-6c2589d8-c87d-11e7-8cf2-730fa0a2f919.png)
 
@@ -90,7 +90,7 @@ class Person
     }
 }
 ```
-Flow analysis tracks nullability of locals and parameters only within a method. Nullability of members or dotted members are not tracked currently.
+Flow analysis tracks the nullability across statements in a method body of locals and parameters only. Nullability of members or dotted members are not tracked currently.
 ```c#
 string? MiddleName { get; set; }
 
@@ -103,20 +103,20 @@ void Validate()
     }
 }
 ```
-Method type inference uses declared nullability rather inferred nullability.
+Method type inference uses the declared nullability rather than the nullability inferred from flow analysis.
 ```c#
 T F<T>(T t) => t;
 
 string? str = "";
 int n = F(str).Length; // unnecessary warning: maybe null
 ```
-Array initializers use declared nullability rather than inferred nullability.
+Array initializers use the declared nullability rather than the nullability inferred from flow analysis.
 ```c#
 string? str = "";
 var array = new[] { str }; // string?[] not string[]
 int n = array[0].Length;   // unnecessary warning: maybe null
 ```
-Array co-variance of nullability is not supported.
+Array conversions that are co-variant with respect to nullability result in warnings.
 ```c#
 string?[] array = new string[] { "Hello", "World!" }; // unnecessary warning
 ```
@@ -137,14 +137,14 @@ object? x = ...;
 string y = ...;
 (object, string?) pair = (x, y); // no warning for x
 ```
-Conditional operator uses nullability of type arguments from first operand.
+Conditional operator uses the nullability of the type arguments from the first operand.
 ```c#
 var dA = new Dictionary<string, object?>();
 var dB = new Dictionary<string?, object>();
 var dC = dA.Count > 0 ? dA : dB; // Dictionary<string, object?>, no warning
 dC.Add(null, null); // warning: key is null
 ```
-Flow analysis does not infer nullability of operand in `is Type` pattern.
+Flow analysis does not infer nullability of operand in `is Type` patterns.
 ```c#
 object? obj = F();
 if (obj is string str)
