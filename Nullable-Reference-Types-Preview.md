@@ -129,8 +129,9 @@ x.ToString();       // no warning
 ```
 Nullability mismatch is not reported for tuple element conversions.
 ```c#
-string? str = null;
-(int?, string) pair = (str?.Length, str); // no warning for Item2
+object? x = ...;
+string y = ...;
+(object, string?) pair = (x, y); // no warning for x
 ```
 Nullable co-variance and contra-variance are not supported.
 ```c#
