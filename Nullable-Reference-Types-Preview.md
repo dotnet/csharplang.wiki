@@ -62,50 +62,35 @@ The extension should be installed.
 The extension should be uninstalled.
 
 ## Known issues
-* The feature is tied to the C# language version and is always enabled with default or version of the preview compiler (C# 8.0). To disable the feature use an explicit language version:
+The Nullable Reference Types feature is tied to the C# language version and is always enabled with default or version of the preview compiler (C# 8.0). To disable the feature use an explicit language version:
 ```
 csc.exe -langversion:7.2 Legacy.cs
 ```
-* Intellisense displays declared nullability rather than inferred nullability.
+Intellisense displays declared nullability rather than inferred nullability.
 
 ![intellisensedeclarednullability](https://user-images.githubusercontent.com/10732005/32752276-6c2589d8-c87d-11e7-8cf2-730fa0a2f919.png)
 
-* Method type inference uses declared nullability rather inferred nullability.
+Uninitialized fields with non-nullable reference types are only reported for constructors that do not call `this()`.
 ```c#
-T F<T>(T t) => t;
+class Person
+{
+    public string FirstName;
+    public string? MiddleName;
+    public string LastName;
 
-string? str = "";
-int n = F(str).Length; // unnecessary warning: maybe null
+    // warning: FirstName, LastName uninitialized
+    Person() 
+    {
+    }
+
+    // no warning for FirstName
+    Person(string lastName) : this()
+    {
+        LastName = lastName;
+    }
+}
 ```
-* Array initializers use declared nullability rather than inferred nullability.
-```c#
-string? str = "";
-var array = new[] { str }; // string?[] not string[]
-int n = array[0].Length;   // unnecessary warning: maybe null
-```
-* Deconstruction drops nullability.
-```c#
-(string?, string) tuple = (null, "");
-var (x, y) = tuple; // (string, string)
-x.ToString();       // no warning
-```
-* Nullability mismatch is not reported for all conversions.
-```c#
-string? str = null;
-(int?, string) pair = (str?.Length, str); // no warning for Item2
-```
-* Nullable co- and contra-variance is not supported.
-```c#
-static int Count(IEnumerable<string?> strs) { ... }
-static bool Compare(string a, string b, IComparer<string> comparer) { ... }
-Count(new[] { "Hello", "World!" });
-Compare("Hello", "World!", Comparer<string?>.Default);
-```
-* Array co-variance is not supported.
-```c#
-string?[] array = new[] { "Hello", "World!" };
-```
-* Flow analysis tracks nullability of locals and parameters only within a method. Nullability of members or dotted members are not tracked currently.
+Flow analysis tracks nullability of locals and parameters only within a method. Nullability of members or dotted members are not tracked currently.
 ```c#
 string? MiddleName { get; set; }
 
@@ -116,6 +101,61 @@ void Validate()
         MiddleName.Length == 0) // warning on Length; use middle instead
     {
     }
+}
+```
+Method type inference uses declared nullability rather inferred nullability.
+```c#
+T F<T>(T t) => t;
+
+string? str = "";
+int n = F(str).Length; // unnecessary warning: maybe null
+```
+Array initializers use declared nullability rather than inferred nullability.
+```c#
+string? str = "";
+var array = new[] { str }; // string?[] not string[]
+int n = array[0].Length;   // unnecessary warning: maybe null
+```
+No warning for null mismatch of interface or base class type arguments.
+```c#
+void F(ICollection<string?> arg) { }
+F(new List<string>()); // no warning
+```
+Deconstruction drops nullability.
+```c#
+(string?, string) tuple = (null, "");
+var (x, y) = tuple; // (string, string)
+x.ToString();       // no warning
+```
+Nullability mismatch is not reported for all conversions.
+```c#
+string? str = null;
+(int?, string) pair = (str?.Length, str); // no warning for Item2
+```
+Nullable co-variance and contra-variance are not supported.
+```c#
+static int Count(IEnumerable<string?> strs) { ... }
+static bool Compare(string a, string b, IComparer<string> comparer) { ... }
+Count(new[] { "Hello", "World!" });
+Compare("Hello", "World!", Comparer<string?>.Default);
+```
+Array co-variance is not supported.
+```c#
+string?[] array = new[] { "Hello", "World!" };
+```
+Conditional operator uses nullability of type arguments from first operand.
+```c#
+var dA = new Dictionary<string, object?>();
+var dB = new Dictionary<string?, object>();
+var dC = dA.Count > 0 ? dA : dB; // Dictionary<string, object?>, no warning
+dC.Add(null, null); // warning: key is null
+```
+Flow analysis does not infer nullability of operand in `is Type` pattern.
+```c#
+object? obj = F();
+if (obj is string str)
+{
+    obj.ToString(); // unnecessary warning: may be null
 }
 ```
 
