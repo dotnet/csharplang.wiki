@@ -90,7 +90,7 @@ class Person
     }
 }
 ```
-Flow analysis tracks the nullability across statements in a method body of locals and parameters only. Nullability of members or dotted members are not tracked currently.
+Flow analysis tracks the nullability - across statements in a method body - for locals and parameters only. Nullability of members is not tracked currently.
 ```c#
 string? MiddleName { get; set; }
 
@@ -116,11 +116,11 @@ string? str = "";
 var array = new[] { str }; // string?[] not string[]
 int n = array[0].Length;   // unnecessary warning: maybe null
 ```
-Array conversions that are co-variant with respect to nullability result in warnings.
+Nullability mismatches are reported for array conversions that are co-variant with respect to nullability.
 ```c#
 string?[] array = new string[] { "Hello", "World!" }; // unnecessary warning
 ```
-No warning for null mismatch of interface or base class type arguments.
+Nullability mismatches of type arguments are not reported for conversions to interfaces or base classes.
 ```c#
 void F(ICollection<string?> arg) { }
 F(new List<string>()); // no warning
@@ -131,7 +131,7 @@ Deconstruction drops nullability.
 var (x, y) = tuple; // (string, string)
 x.ToString();       // no warning
 ```
-Nullability mismatch is not reported for tuple element conversions.
+Nullability mismatches are not reported for tuple element conversions.
 ```c#
 object? x = ...;
 string y = ...;
