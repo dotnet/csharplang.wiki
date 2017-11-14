@@ -67,6 +67,7 @@ The extension should be uninstalled.
 csc.exe -langversion:7.2 Legacy.cs
 ```
 * Intellisense displays declared nullability rather than inferred nullability.
+
 ![intellisensedeclarednullability](https://user-images.githubusercontent.com/10732005/32752276-6c2589d8-c87d-11e7-8cf2-730fa0a2f919.png)
 
 * Method type inference uses declared nullability rather inferred nullability.
@@ -81,6 +82,12 @@ int n = F(str).Length; // unnecessary warning: maybe null
 string? str = "";
 var array = new[] { str }; // string?[] not string[]
 int n = array[0].Length;   // unnecessary warning: maybe null
+```
+* Deconstruction drops nullability.
+```c#
+(string?, string) tuple = (null, "");
+var (x, y) = tuple; // (string, string)
+x.ToString();       // no warning
 ```
 * Nullability mismatch is not reported for all conversions.
 ```c#
