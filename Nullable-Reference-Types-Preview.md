@@ -15,15 +15,14 @@ The preview is a Visual Studio Extension (VSIX) that installs on top of Visual S
 ## Installation instructions
 _Please note: The preview is pre-release software. The features and behavior may change without notice. Please use for evaluation purposes only._
 
-_Install is available for Visual Studio version 15.5 only. Installing on other versions is not supported currently._
-
 ### Installing
-To install the preview, download and extract Roslyn_Nullable_References_Preview.zip, close all instances of Visual Studio, and run .\install.bat from the zip root.
+To install the preview:
+1. Download and extract Roslyn_Nullable_References_Preview.zip
+2. Close all instances of Visual Studio
+3. Run .\install.bat from the zip root
+
 The script will install experimental versions of the Roslyn extensions for Visual Studio, replacing the existing Roslyn extensions.
 The extensions will be installed to the default hive of Visual Studio.
-
-To uninstall the preview, close all instances of Visual Studio, and run .\uninstall.bat from the zip root.
-The script will uninstall the experimental versions of the Roslyn extensions, restoring the original Roslyn extensions.
 
 _Please note: The extensions are supported on Visual Studio 15.5 only.
 Before upgrading Visual Studio to a later version, uninstall the extensions using the uninstall.bat script._
@@ -31,6 +30,13 @@ Before upgrading Visual Studio to a later version, uninstall the extensions usin
 _Installing or uninstalling directly from Visual Studio (or double-clicking on the individual .vsix files) is not supported. There are dependencies between the extensions and the scripts are necessary to ensure the extensions are installed and uninstalled in order._
 
 _The extensions support .NET Framework projects only currently. Support for .NET Core projects should be available soon._
+
+### Uninstalling
+To uninstall the preview:
+1. Close all instances of Visual Studio
+2. Run .\uninstall.bat from the zip root
+
+The script will uninstall the experimental versions of the Roslyn extensions, restoring the original Roslyn extensions.
 
 ## Known issues
 The Nullable Reference Types feature is tied to the C# language version and is enabled automatically with the default or latest version of the preview compiler (C# 8.0). To disable the feature use an explicit language version.
