@@ -116,6 +116,10 @@ string? str = "";
 var array = new[] { str }; // string?[] not string[]
 int n = array[0].Length;   // unnecessary warning: maybe null
 ```
+Array co-variance of nullability is not supported.
+```c#
+string?[] array = new string[] { "Hello", "World!" }; // unnecessary warning
+```
 No warning for null mismatch of interface or base class type arguments.
 ```c#
 void F(ICollection<string?> arg) { }
@@ -132,17 +136,6 @@ Nullability mismatch is not reported for tuple element conversions.
 object? x = ...;
 string y = ...;
 (object, string?) pair = (x, y); // no warning for x
-```
-Nullable co-variance and contra-variance are not supported.
-```c#
-static int Count(IEnumerable<string?> strs) { ... }
-static bool Compare(string a, string b, IComparer<string> comparer) { ... }
-Count(new[] { "Hello", "World!" });
-Compare("Hello", "World!", Comparer<string?>.Default);
-```
-Array co-variance is not supported.
-```c#
-string?[] array = new[] { "Hello", "World!" };
 ```
 Conditional operator uses nullability of type arguments from first operand.
 ```c#
