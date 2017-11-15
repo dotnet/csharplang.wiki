@@ -15,17 +15,21 @@ The preview installs on top of Visual Studio 2017 15.5. We would love for you to
 ## Installation instructions
 _Please note: The preview is pre-release software. The features and behavior may change without notice. Please use for evaluation purposes only._
 
+_Please read all instructions before installing._
+
 ### Installing
 To install the preview:
-1. Download and extract Roslyn_Nullable_References_Preview.zip
+1. Download and extract Roslyn_Nullable_References_Preview.zip [[latest 11/15/17]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_11152017.zip)
 2. Close all instances of Visual Studio
 3. Run .\install.bat from the zip root
 
 The script will install experimental versions of the Roslyn extensions for Visual Studio, replacing the existing Roslyn extensions.
 The extensions will be installed to the default hive of Visual Studio.
 
-_Please note: The extensions are supported on Visual Studio 15.5 only.
+_The extensions are supported on Visual Studio 15.5 only (Preview 4 or later).
 Before upgrading Visual Studio to a later version, uninstall the extensions using the uninstall.bat script._
+
+_Installing on a machine with multiple versions of Visual Studio is not supported._ 
 
 _Installing or uninstalling directly from Visual Studio (or double-clicking on the individual .vsix files) is not supported. There are dependencies between the extensions and the scripts are necessary to ensure the extensions are installed and uninstalled in order._
 
@@ -37,6 +41,8 @@ To uninstall the preview:
 2. Run .\uninstall.bat from the zip root
 
 The script will uninstall the experimental versions of the Roslyn extensions, restoring the original Roslyn extensions.
+
+_If uninstall fails uninstalling a particular extension, re-run uninstall.exe. In some cases, it may be necessary to run uninstall.exe several times to complete all extensions._
 
 ## Feedback
 
