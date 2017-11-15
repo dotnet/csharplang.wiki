@@ -8,8 +8,8 @@ The preview installs on top of Visual Studio 2017 15.5. We would love for you to
 
 
 * [Installation instructions](#installation-instructions)
-* [Known issues](#known-issues)
 * [Feedback](#feedback)
+* [Known issues](#known-issues)
 * [Frequently asked questions](#frequently-asked-questions)
 
 ## Installation instructions
@@ -37,6 +37,13 @@ To uninstall the preview:
 2. Run .\uninstall.bat from the zip root
 
 The script will uninstall the experimental versions of the Roslyn extensions, restoring the original Roslyn extensions.
+
+## Feedback
+
+Please write up your thoughts and send them to us at this Microsoft email address: [nullable@microsoft.com](mailto:nullable@microsoft.com).
+
+We use email so that your feedback is a conversation between you and us at Microsoft. Community discussion is great, but can happen elsewhere. We don't want to distract from understanding what you like and don't like about this feature, and what changes you'd like to see. It is very likely that we will reply with follow-up questions.
+
 
 ## Known issues
 The Nullable Reference Types feature is tied to the C# language version and is enabled automatically with the default or latest version of the preview compiler (C# 8.0). To disable the feature use an explicit language version.
@@ -129,13 +136,6 @@ if (obj is string str)
     obj.ToString(); // unnecessary warning: may be null
 }
 ```
-
-## Feedback
-
-Please write up your thoughts and send them to us at this Microsoft email address: [nullable@microsoft.com](mailto:nullable@microsoft.com).
-
-We use email so that your feedback is a conversation between you and us at Microsoft. Community discussion is great, but can happen elsewhere. We don't want to distract from understanding what you like and don't like about this feature, and what changes you'd like to see. It is very likely that we will reply with follow-up questions.
-
 
 ## Frequently asked questions
 
