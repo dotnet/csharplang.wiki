@@ -91,7 +91,8 @@ class Person
     {
         if (Address == null) return other.Address == null;
         if (other.Address == null) return false;
-        return Address.State == other.Address.State && // warnings on Address.State, other.Address.State
+        return Address.State ==        // warning: this.Address may be null
+                other.Address.State && // warning: other.Address may be null
             ...;
     }
 }
