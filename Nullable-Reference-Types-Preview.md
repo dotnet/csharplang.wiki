@@ -80,16 +80,19 @@ class Person
     }
 }
 ```
-Flow analysis tracks the nullability - across statements in a method body - for locals and parameters only. Nullability of members is not tracked currently.
+Flow analysis tracks the nullability within a method body of locals and parameters only. Nullability of members is not tracked currently.
 ```c#
-string? MiddleName { get; set; }
-
-void Validate()
+class Person
 {
-    var middle = MiddleName;
-    if (MiddleName != null &&
-        MiddleName.Length == 0) // warning on Length; use middle instead
+    ...
+    public Address? Address;
+
+    bool HasSameAddress(Person other)
     {
+        if (Address == null) return other.Address == null;
+        if (other.Address == null) return false;
+        return Address.State == other.Address.State && // warnings on Address.State, other.Address.State
+            ...;
     }
 }
 ```
