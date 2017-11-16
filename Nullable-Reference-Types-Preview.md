@@ -52,14 +52,19 @@ We use email so that your feedback is a conversation between you and us at Micro
 
 
 ## Known issues
-The Nullable Reference Types feature is tied to the C# language version and is enabled automatically with the default or latest version of the preview compiler (C# 8.0). To disable the feature use an explicit language version.
+
+### Enabling nullability warnings
+The feature design envisions a separate compiler switch to enable warnings related to nullability. In the prototype, the Nullable Reference Types feature is tied to the C# language version and is enabled automatically with the default or latest version of the preview compiler (C# 8.0). To disable the feature use an explicit language version.
 ```
 csc.exe -langversion:7.2 Legacy.cs
 ```
+
+### IntelliSense display
 Intellisense displays the declared nullability rather than the nullability inferred from flow analysis.
 
 ![intellisensedeclarednullability](https://user-images.githubusercontent.com/10732005/32752276-6c2589d8-c87d-11e7-8cf2-730fa0a2f919.png)
 
+### Uninitialized fields warning
 Uninitialized fields with non-nullable reference types are only reported for constructors that do not call `this()`.
 ```c#
 class Person
@@ -80,6 +85,8 @@ class Person
     }
 }
 ```
+
+### Nullability tracking for fields and properties
 Flow analysis tracks the nullability within a method body of locals and parameters only. Nullability is not tracked for fields or properties currently.
 ```c#
 class Person
@@ -97,6 +104,8 @@ class Person
     }
 }
 ```
+
+### Method type inference
 Method type inference uses the declared nullability rather than the nullability inferred from flow analysis.
 ```c#
 T F<T>(T t) => t;
@@ -104,33 +113,45 @@ T F<T>(T t) => t;
 string? str = "";
 int n = F(str).Length; // unnecessary warning: maybe null
 ```
+
+### Array initializers
 Array initializers use the declared nullability rather than the nullability inferred from flow analysis.
 ```c#
 string? str = "";
 var array = new[] { str }; // string?[] not string[]
 int n = array[0].Length;   // unnecessary warning: maybe null
 ```
+
+### Array covariance
 Nullability mismatches are reported for array conversions that are co-variant with respect to nullability.
 ```c#
 string?[] array = new string[] { "Hello", "World!" }; // unnecessary warning
 ```
+
+### Conversion to interfaces and base classes
 Nullability mismatches of type arguments are not reported for conversions to interfaces or base classes.
 ```c#
 void F(ICollection<string?> arg) { }
 F(new List<string>()); // no warning
 ```
+
+### Deconstruction
 Deconstruction drops nullability.
 ```c#
 (string?, string) tuple = (null, "");
 var (x, y) = tuple; // (string, string)
 x.ToString();       // no warning
 ```
+
+### Tuple element conversions
 Nullability mismatches are not reported for tuple element conversions.
 ```c#
 object? x = ...;
 string y = ...;
 (object, string?) pair = (x, y); // no warning for x
 ```
+
+### Conditional operator
 Conditional operator uses the nullability of the type arguments from the first operand.
 ```c#
 var dA = new Dictionary<string, object?>();
@@ -138,6 +159,8 @@ var dB = new Dictionary<string?, object>();
 var dC = dA.Count > 0 ? dA : dB; // Dictionary<string, object?>, no warning
 dC.Add(null, null); // warning: key is null
 ```
+
+### Type patterns
 Flow analysis does not infer nullability of operand in `is Type` patterns.
 ```c#
 object? obj = F();
