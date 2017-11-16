@@ -80,7 +80,7 @@ class Person
     }
 }
 ```
-Flow analysis tracks the nullability within a method body of locals and parameters only. Nullability of members is not tracked currently.
+Flow analysis tracks the nullability within a method body of locals and parameters only. Nullability is not tracked for fields or properties currently.
 ```c#
 class Person
 {
