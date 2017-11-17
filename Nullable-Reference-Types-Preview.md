@@ -151,6 +151,14 @@ string y = ...;
 (object, string?) pair = (x, y); // no warning for x
 ```
 
+### Out var
+Out var locals are treated as non-nullable regardless of the corresponding parameter declaration.
+```c#
+void TryGet(out string? s) => s = null;
+TryGet(out var t); // string with null assignment warning
+int n = t.Length;  // no warning
+```
+
 ### Conditional operator
 Conditional operator uses the nullability of the type arguments from the first operand.
 ```c#
