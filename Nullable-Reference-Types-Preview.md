@@ -178,6 +178,15 @@ if (obj is string str)
 }
 ```
 
+### Type parameters
+`T?` should be reported as an error unless `T` is constrained to a value type or reference type.
+```c#
+class C<T>
+{
+    T? F; // should report error: T is unconstrained
+}
+```
+
 ## Frequently asked questions
 
 None yet!
