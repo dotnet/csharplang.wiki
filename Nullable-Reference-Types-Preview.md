@@ -189,4 +189,38 @@ class C<T>
 
 ## Frequently asked questions
 
-None yet!
+### Warnings from existing assemblies
+**Q:** Why are warnings reported (or not reported) when calling methods in existing assemblies?
+```c#
+string? name = …;
+if (string.IsNullOrEmpty(name)) // warning: may be null
+    throw Exception();
+
+string[] args = …;
+string? arg = args.FirstOrDefault();
+int n = arg.Length; // no warning
+```
+**A:** Reference types in member signatures in unannotated assemblies are currently treated as non-nullable.
+As a result, warnings are reported when calling a method with nullable values for parameters that allow null,
+and warnings are not reported when dereferencing return values that may be null.
+We expect to change the handling of unannotated assemblies so that reference types are treated as neither explicitly nullable nor non-nullable, with no warnings using such references.
+
+### Inferring null state from `string.IsNullOrEmpty`
+**Q:** Can the compiler infer null state based on the return value of method such as `string.IsNullOrEmpty`?
+```c#
+return string.IsNullOrEmpty(name) ?
+    0 :
+    name.Length; // warning: may be null
+```
+There is a similar issue writing a method such as `bool TryGetValue(TKey key, out TValue? value)`.
+The caller is forced to check `value` before derefencing, even if `TryGetValue` returns `true`.
+
+**A:** We are investigating allowing annotations on methods that describe simple relationships between parameters and return value with respect to `null` values.
+The compiler could use those annotations when analyzing the calling code.
+
+### Warnings for initialized fields
+**Q:** Why are warnings reported for fields that are initialized indirectly by the constructor, or outside the constructor?
+
+**A:** The compiler recognizes fields assigned explicitly in the current constructor only, and warns for other fields declared as non-nullable.
+That ignores other ways fields may be initialized such as factory methods, helper methods, property setters, and object initializers.
+We will investigate recognizing common initialization patterns to avoid unnecessary warnings.
