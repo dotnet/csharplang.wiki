@@ -33,7 +33,7 @@ _Installing on a machine with multiple versions of Visual Studio is not supporte
 
 _Installing or uninstalling directly from Visual Studio (or double-clicking on the individual .vsix files) is not supported. There are dependencies between the extensions and the scripts are necessary to ensure the extensions are installed and uninstalled in order._
 
-_The extensions support .NET Framework projects only currently. Support for .NET Core projects should be available soon._
+_The extensions support .NET Framework projects only currently. Support for .NET Core projects will be available in the future._
 
 _(Previous release: [[11/15/17]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_11152017.zip))_
 
@@ -196,11 +196,11 @@ We will investigate recognizing common initialization patterns to avoid unnecess
 ### Warnings from existing assemblies
 Reference types in member signatures from unannotated assemblies are treated as neither explicitly nullable nor non-nullable, with no warnings from using such references.
 ```c#
-string? name = …;
+string? name = ...;
 if (string.IsNullOrEmpty(name)) // no warning
     throw Exception();
 
-string[] args = …;
+string[] args = ...;
 string? arg = args.FirstOrDefault();
 int n = arg.Length; // no warning
 ```
