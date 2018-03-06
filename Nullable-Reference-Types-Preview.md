@@ -19,14 +19,14 @@ _Please read all instructions before installing._
 
 ### Installing
 To install the preview:
-1. Download and extract Roslyn_Nullable_References_Preview.zip [[latest 11/15/17]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_11152017.zip)
+1. Download and extract Roslyn_Nullable_References_Preview.zip [[latest 3/6/18]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_March_2018.zip)
 2. Close all instances of Visual Studio
-3. Run .\install.bat from the zip root
+3. From cmd.exe, run .\install.bat from the zip root
 
 The script will install experimental versions of the Roslyn extensions for Visual Studio, replacing the existing Roslyn extensions.
 The extensions will be installed to the default hive of Visual Studio.
 
-_The extensions are supported on Visual Studio 15.5 only (Preview 4 or later).
+_The extensions are supported on Visual Studio 15.6 only.
 Before upgrading Visual Studio to a later version, uninstall the extensions using the uninstall.bat script._
 
 _Installing on a machine with multiple versions of Visual Studio is not supported._ 
@@ -35,10 +35,12 @@ _Installing or uninstalling directly from Visual Studio (or double-clicking on t
 
 _The extensions support .NET Framework projects only currently. Support for .NET Core projects should be available soon._
 
+_(Previous release: [[11/15/17]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_11152017.zip))_
+
 ### Uninstalling
 To uninstall the preview:
 1. Close all instances of Visual Studio
-2. Run .\uninstall.bat from the zip root
+2. From cmd.exe, run .\uninstall.bat from the zip root
 
 The script will uninstall the experimental versions of the Roslyn extensions, restoring the original Roslyn extensions.
 
@@ -49,7 +51,6 @@ _If uninstall fails uninstalling a particular extension, re-run uninstall.exe. I
 Please write up your thoughts and send them to us at this Microsoft email address: [nullable@microsoft.com](mailto:nullable@microsoft.com).
 
 We use email so that your feedback is a conversation between you and us at Microsoft. Community discussion is great, but can happen elsewhere. We don't want to distract from understanding what you like and don't like about this feature, and what changes you'd like to see. It is very likely that we will reply with follow-up questions.
-
 
 ## Known issues
 
@@ -82,25 +83,6 @@ class Person
     Person(string lastName) : this()
     {
         LastName = lastName;
-    }
-}
-```
-
-### Nullability tracking for fields and properties
-Flow analysis tracks the nullability within a method body of locals and parameters only. Nullability is not tracked for fields or properties currently.
-```c#
-class Person
-{
-    ...
-    public Address? Address;
-
-    bool HasSameAddress(Person other)
-    {
-        if (Address == null) return other.Address == null;
-        if (other.Address == null) return false;
-        return Address.State ==        // warning: this.Address may be null
-                other.Address.State && // warning: other.Address may be null
-            ...;
     }
 }
 ```
@@ -189,22 +171,6 @@ class C<T>
 
 ## Frequently asked questions
 
-### Warnings from existing assemblies
-**Q:** Why are warnings reported (or not reported) when calling methods in existing assemblies?
-```c#
-string? name = …;
-if (string.IsNullOrEmpty(name)) // warning: may be null
-    throw Exception();
-
-string[] args = …;
-string? arg = args.FirstOrDefault();
-int n = arg.Length; // no warning
-```
-**A:** Reference types in member signatures in unannotated assemblies are currently treated as non-nullable.
-As a result, warnings are reported when calling a method with nullable values for parameters that allow null,
-and warnings are not reported when dereferencing return values that may be null.
-We expect to change the handling of unannotated assemblies so that reference types are treated as neither explicitly nullable nor non-nullable, with no warnings using such references.
-
 ### Inferring null state from `string.IsNullOrEmpty`
 **Q:** Can the compiler infer null state based on the return value of method such as `string.IsNullOrEmpty`?
 ```c#
@@ -224,3 +190,36 @@ The compiler could use those annotations when analyzing the calling code.
 **A:** The compiler recognizes fields assigned explicitly in the current constructor only, and warns for other fields declared as non-nullable.
 That ignores other ways fields may be initialized such as factory methods, helper methods, property setters, and object initializers.
 We will investigate recognizing common initialization patterns to avoid unnecessary warnings.
+
+## Changes from 11/15/17 build
+
+### Warnings from existing assemblies
+Reference types in member signatures from unannotated assemblies are treated as neither explicitly nullable nor non-nullable, with no warnings from using such references.
+```c#
+string? name = …;
+if (string.IsNullOrEmpty(name)) // no warning
+    throw Exception();
+
+string[] args = …;
+string? arg = args.FirstOrDefault();
+int n = arg.Length; // no warning
+```
+
+### Nullability tracking for fields and properties
+Flow analysis tracks the nullability within a method body of fields and properties in addition to locals and parameters.
+```c#
+class Person
+{
+    ...
+    public Address? Address;
+
+    bool HasSameAddress(Person other)
+    {
+        if (Address == null) return other.Address == null;
+        if (other.Address == null) return false;
+        return Address.State ==        // no warning
+                other.Address.State && // no warning
+            ...;
+    }
+}
+```
