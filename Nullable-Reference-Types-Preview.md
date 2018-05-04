@@ -30,8 +30,6 @@ The extensions will be installed to the default hive of Visual Studio.
 _The extensions are supported on Visual Studio 15.5, 15.6, and 15.7 only.
 Before upgrading Visual Studio to a later version, uninstall the extensions using the uninstall.bat script._
 
-_Installing on a machine with multiple versions of Visual Studio is not supported._ 
-
 _Installing or uninstalling directly from Visual Studio (or double-clicking on the individual .vsix files) is not supported. There are dependencies between the extensions and the scripts are necessary to ensure the extensions are installed and uninstalled in order._
 
 ### Uninstalling
@@ -82,15 +80,6 @@ class Person
         LastName = lastName;
     }
 }
-```
-
-### Method type inference
-Method type inference uses the declared nullability rather than the nullability inferred from flow analysis.
-```c#
-T F<T>(T t) => t;
-
-string? str = "";
-int n = F(str).Length; // unnecessary warning: maybe null
 ```
 
 ### Array initializers
@@ -194,6 +183,17 @@ We will investigate recognizing common initialization patterns to avoid unnecess
 ### Legacy warnings
 
 ### Tracking non-nullable variables
+
+### Method type inference
+Method type inference uses the inferred nullability from flow analysis.
+```c#
+T F<T>(T t) => t;
+
+string? str = ...;
+int n = F(str).Length; // warning: F<string?>() maybe null
+if (str == null) return;
+n = F(str).Length; // no warning for F<string>()
+```
 
 ## Changes from 11/15/17 build
 [[11/15/17]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_11152017.zip))
