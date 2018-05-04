@@ -82,14 +82,6 @@ class Person
 }
 ```
 
-### Array initializers
-Array initializers use the declared nullability rather than the nullability inferred from flow analysis.
-```c#
-string? str = "";
-var array = new[] { str }; // string?[] not string[]
-int n = array[0].Length;   // unnecessary warning: maybe null
-```
-
 ### Array covariance
 Nullability mismatches are reported for array conversions that are co-variant with respect to nullability.
 ```c#
@@ -185,7 +177,7 @@ We will investigate recognizing common initialization patterns to avoid unnecess
 ### Tracking non-nullable variables
 
 ### Method type inference
-Method type inference uses the inferred nullability from flow analysis.
+Method type inference uses the nullability inferred from flow analysis.
 ```c#
 T F<T>(T t) => t;
 
@@ -193,6 +185,14 @@ string? str = ...;
 int n = F(str).Length; // warning: F<string?>() maybe null
 if (str == null) return;
 n = F(str).Length; // no warning for F<string>()
+```
+
+### Array initializers
+Array initializers use the nullability inferred from flow analysis.
+```c#
+string? str = "";
+var array = new[] { str }; // string[] not string?[]
+int n = array[0].Length;   // no warning
 ```
 
 ## Changes from 11/15/17 build
