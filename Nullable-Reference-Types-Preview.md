@@ -20,7 +20,7 @@ _Please read all instructions before installing._
 
 ### Installing
 To install the preview:
-1. Download and extract Roslyn_Nullable_References_Preview.zip [[latest 3/6/18]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_March_2018.zip)
+1. Download and extract Roslyn_Nullable_References_Preview.zip [[latest 05/04/18]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_05042018.zip)
 2. Close all instances of Visual Studio
 3. From cmd.exe, run .\install.bat from the zip root
 
@@ -33,10 +33,6 @@ Before upgrading Visual Studio to a later version, uninstall the extensions usin
 _Installing on a machine with multiple versions of Visual Studio is not supported._ 
 
 _Installing or uninstalling directly from Visual Studio (or double-clicking on the individual .vsix files) is not supported. There are dependencies between the extensions and the scripts are necessary to ensure the extensions are installed and uninstalled in order._
-
-_**The extensions support .NET Framework projects only currently. Support for .NET Core projects will be available in the future.**_
-
-_(Previous release: [[11/15/17]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_11152017.zip))_
 
 ### Uninstalling
 To uninstall the preview:
@@ -192,7 +188,15 @@ The compiler could use those annotations when analyzing the calling code.
 That ignores other ways fields may be initialized such as factory methods, helper methods, property setters, and object initializers.
 We will investigate recognizing common initialization patterns to avoid unnecessary warnings.
 
+## Changes from 03/06/18 build
+[[03/06/18](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_March_2018.zip)
+
+### Legacy warnings
+
+### Tracking non-nullable variables
+
 ## Changes from 11/15/17 build
+[[11/15/17]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_11152017.zip))
 
 ### Warnings from existing assemblies
 Reference types in member signatures from unannotated assemblies are treated as neither explicitly nullable nor non-nullable, with no warnings from using such references.
