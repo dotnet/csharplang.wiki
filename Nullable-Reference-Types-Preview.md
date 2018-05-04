@@ -4,7 +4,7 @@ Welcome to the preview implementation of C# Nullable Reference Types!
 
 Nullable reference types are a feature currently planned for C# 8.0. It is introduced in [this post on the .NET Blog](https://aka.ms/csharp8preview).
 
-The preview installs on top of Visual Studio 2017 15.6. We would love for you to [install](#installation-instructions) it and try it out on existing and new code, then [tell us what you think](#feedback)!
+The preview installs on top of Visual Studio 2017 15.5 - 15.7. We would love for you to [install](#installation-instructions) it and try it out on existing and new code, then [tell us what you think](#feedback)!
 
 
 * [Installation instructions](#installation-instructions)
@@ -27,7 +27,7 @@ To install the preview:
 The script will install experimental versions of the Roslyn extensions for Visual Studio, replacing the existing Roslyn extensions.
 The extensions will be installed to the default hive of Visual Studio.
 
-_The extensions are supported on Visual Studio 15.6 only.
+_The extensions are supported on Visual Studio 15.5, 15.6, and 15.7 only.
 Before upgrading Visual Studio to a later version, uninstall the extensions using the uninstall.bat script._
 
 _Installing on a machine with multiple versions of Visual Studio is not supported._ 
