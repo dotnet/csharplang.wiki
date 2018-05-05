@@ -157,9 +157,10 @@ We will investigate recognizing common initialization patterns to avoid unnecess
 ### Legacy warnings
 Assignments of nullable values to non-nullable locals and explicit casts of nullable values to non-nullable types are reported with a single specific error `CS8600`, to allow disabling warnings for these cases particularly in legacy code. Disabling these warnings does not affect flow analysis.
 ```c#
-object o = MaybeNull(); // CS8600: converting nullable value to non-nullable type
-string s = (string)o; // CS8600: converting nullable value to non-nullable type
-int n = s.Length; // warning: may be null
+#pragma warning disable 8600
+object o = MaybeNull(); // [CS8600 warning]
+string s = (string)o;   // [CS8600 warning]
+int n = s.Length;       // warning: may be null
 ```
 
 ### Tracking non-nullable variables
