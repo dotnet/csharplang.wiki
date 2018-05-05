@@ -193,7 +193,7 @@ int n = array[0].Length;   // no warning
 Conditional operator considers top-level and nested nullability of operands.
 
 ## Changes from 11/15/17 build
-[[11/15/17]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_11152017.zip))
+[[11/15/17]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_11152017.zip)
 
 ### Warnings from existing assemblies
 Reference types in member signatures from unannotated assemblies are treated as neither explicitly nullable nor non-nullable, with no warnings from using such references.
