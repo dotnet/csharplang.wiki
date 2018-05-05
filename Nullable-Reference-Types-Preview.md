@@ -152,11 +152,22 @@ That ignores other ways fields may be initialized such as factory methods, helpe
 We will investigate recognizing common initialization patterns to avoid unnecessary warnings.
 
 ## Changes from 03/06/18 build
-[[03/06/18](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_March_2018.zip)
+[[03/06/18]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_March_2018.zip)
 
 ### Legacy warnings
+Assignments of nullable values to non-nullable locals and explicit casts of nullable values to non-nullable types are reported with a single specific error `CS8600`, to allow disabling warnings for these cases particularly in legacy code. Disabling these warnings does not affect flow analysis.
+```c#
+object o = MaybeNull(); // CS8600: converting nullable value to non-nullable type
+string s = (string)o; // CS8600: converting nullable value to non-nullable type
+int n = s.Length; // warning: may be null
+```
 
 ### Tracking non-nullable variables
+Nullability of locals, parameters, fields, and properties are tracked even if declared non-nullable.
+```c#
+string s = MaybeNull();
+s.ToString(); // warning: may be null
+```
 
 ### Method type inference
 Method type inference uses the nullability inferred from flow analysis.
