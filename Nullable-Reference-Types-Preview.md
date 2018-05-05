@@ -89,10 +89,9 @@ string?[] array = new string[] { "Hello", "World!" }; // unnecessary warning
 ```
 
 ### Conversion to interfaces and base classes
-Nullability mismatches of type arguments are not reported for conversions to interfaces or base classes.
+Nullability mismatches of type arguments are not reported for conversions to interfaces or base classes in all cases.
 ```c#
-void F(ICollection<string?> arg) { }
-F(new List<string>()); // no warning
+IList<string> x = new List<string?>(); // no warning
 ```
 
 ### Deconstruction
@@ -103,29 +102,12 @@ var (x, y) = tuple; // (string, string)
 x.ToString();       // no warning
 ```
 
-### Tuple element conversions
-Nullability mismatches are not reported for tuple element conversions.
-```c#
-object? x = ...;
-string y = ...;
-(object, string?) pair = (x, y); // no warning for x
-```
-
 ### Out var
 Out var locals are treated as non-nullable regardless of the corresponding parameter declaration.
 ```c#
 void TryGet(out string? s) => s = null;
 TryGet(out var t); // string with null assignment warning
 int n = t.Length;  // no warning
-```
-
-### Conditional operator
-Conditional operator uses the nullability of the type arguments from the first operand.
-```c#
-var dA = new Dictionary<string, object?>();
-var dB = new Dictionary<string?, object>();
-var dC = dA.Count > 0 ? dA : dB; // Dictionary<string, object?>, no warning
-dC.Add(null, null); // warning: key is null
 ```
 
 ### Type patterns
@@ -194,6 +176,9 @@ string? str = "";
 var array = new[] { str }; // string[] not string?[]
 int n = array[0].Length;   // no warning
 ```
+
+### Conditional operator
+Conditional operator considers top-level and nested nullability of operands.
 
 ## Changes from 11/15/17 build
 [[11/15/17]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_11152017.zip))
