@@ -1,2 +1,39 @@
-**This page is work-in-progress. Please ignore for now.**
-[[05/04/18]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_CSharp_8_Preview_05042018.zip)
+# C# 8.0 Preview
+
+Welcome to the preview implementation of C# 8.0!
+
+This preview contains the following features:
+- recursive patterns
+- ranges
+
+The preview installs on top of Visual Studio 2017 15.5 - 15.7. We would love for you to [install](#installation-instructions) it and try it out on existing and new code, then [tell us what you think](#feedback)!
+
+* [Installation instructions](#installation-instructions)
+
+## Installation instructions
+_Please note: The preview is pre-release software. The features and behavior may change without notice. Please use for evaluation purposes only._
+
+_Please read all instructions before installing._
+
+### Installing
+To install the preview:
+1. Download and extract Roslyn_CSharp_8_Preview.zip [[latest 05/04/18]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_CSharp_8_Preview_05042018.zip)
+2. Close all instances of Visual Studio
+3. From cmd.exe, run .\install.bat from the zip root
+
+The script will install experimental versions of the Roslyn extensions for Visual Studio, replacing the existing Roslyn extensions.
+The extensions will be installed to the default hive of Visual Studio.
+
+_The extensions are supported on Visual Studio 15.5, 15.6, and 15.7 only.
+Before upgrading Visual Studio to a later version, uninstall the extensions using the uninstall.bat script._
+
+_Installing or uninstalling directly from Visual Studio (or double-clicking on the individual .vsix files) is not supported. There are dependencies between the extensions and the scripts are necessary to ensure the extensions are installed and uninstalled in order._
+
+### Uninstalling
+To uninstall the preview:
+1. Close all instances of Visual Studio
+2. From cmd.exe, run .\uninstall.bat from the zip root
+
+The script will uninstall the experimental versions of the Roslyn extensions, restoring the original Roslyn extensions.
+
+_If uninstall fails uninstalling a particular extension, re-run uninstall.exe. In some cases, it may be necessary to run uninstall.exe several times to complete all extensions._
