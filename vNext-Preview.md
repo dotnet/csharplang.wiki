@@ -9,6 +9,7 @@ This preview contains the following features:
 The preview installs on top of Visual Studio 2017 15.5 - 15.7. We would love for you to [install](#installation-instructions) it and try it out on existing and new code, then [tell us what you think](#feedback)!
 
 * [Installation instructions](#installation-instructions)
+* [Feedback](#feedback)
 
 ## Installation instructions
 _Please note: The preview is pre-release software. The features and behavior may change without notice. Please use for evaluation purposes only._
@@ -37,3 +38,11 @@ To uninstall the preview:
 The script will uninstall the experimental versions of the Roslyn extensions, restoring the original Roslyn extensions.
 
 _If uninstall fails uninstalling a particular extension, re-run uninstall.exe. In some cases, it may be necessary to run uninstall.exe several times to complete all extensions._
+
+
+## Feedback
+
+Please write up your thoughts and send them to us at this Microsoft email address: [cspreview@microsoft.com](mailto:cspreview@microsoft.com).
+
+We use email so that your feedback is a conversation between you and us at Microsoft. Community discussion is great, but can happen elsewhere. We don't want to distract from understanding what you like and don't like about this feature, and what changes you'd like to see. It is very likely that we will reply with follow-up questions.
+
