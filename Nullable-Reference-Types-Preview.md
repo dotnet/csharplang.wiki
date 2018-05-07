@@ -49,6 +49,9 @@ We use email so that your feedback is a conversation between you and us at Micro
 
 ## Known issues
 
+### Microsoft.CodeAnalysis.Compilers NuGet package conflict
+Referencing a Microsoft.CodeAnalysis.Compilers NuGet package directly in the project is not supported and may result in build errors reported for the .targets file.
+
 ### Enabling nullability warnings
 The feature design envisions a separate compiler switch to enable warnings related to nullability. In the prototype, the Nullable Reference Types feature is tied to the C# language version and is enabled automatically with the default or latest version of the preview compiler (C# 8.0). To disable the feature use an explicit language version.
 ```
