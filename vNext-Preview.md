@@ -4,7 +4,7 @@ Welcome to the preview implementation of C# 8.0!
 
 This preview contains the following features:
 - recursive patterns
-- ranges
+- ranges (to add Range and Index types to your project, you can copy [ranges.cs](https://raw.githubusercontent.com/dotnet/csharplang/master/proposals/ranges.cs))
 
 The preview installs on top of Visual Studio 2017 15.5 - 15.7. We would love for you to [install](#installation-instructions) it and try it out on existing and new code, then [tell us what you think](#feedback)!
 
