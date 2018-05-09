@@ -6,6 +6,8 @@ Nullable reference types are a feature currently planned for C# 8.0. It is intro
 
 The preview installs on top of Visual Studio 2017 15.5 - 15.7. We would love for you to [install](#installation-instructions) it and try it out on existing and new code, then [tell us what you think](#feedback)!
 
+You can also try the C# Nullable Reference Types preview on [SharpLab](https://sharplab.io/#v2:EYLgZgpghgLgrgJwgZwLQDk4BstWFiAJQkiQDsBjCAFQE8AHFAGhhAEssmATEAagB8AAgAYABIICMAbgCwAKEEBmcQCZRAYVEBveaL3jlggCyiAsgAoAlNt367tvQF95joA=).
+
 
 * [Installation instructions](#installation-instructions)
 * [Feedback](#feedback)
