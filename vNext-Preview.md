@@ -8,6 +8,8 @@ This preview contains the following features:
 
 The preview installs on top of Visual Studio 2017 15.5 - 15.7. We would love for you to [install](#installation-instructions) it and try it out on existing and new code, then [tell us what you think](#feedback)!
 
+You can also try this preview of the language on [SharpLab](https://sharplab.io/#v2:EYLgZgpghgLgrgJwgZwLTDgSwDYBNW4QC2A9gDS4gDUAPgAIAMABHQIwDcAsAFA90DMLAExMAwjwDePJjJaC6AFiYBZABQBKabKndZTAL49Du2UA).
+
 * [Installation instructions](#installation-instructions)
 * [Feedback](#feedback)
 
