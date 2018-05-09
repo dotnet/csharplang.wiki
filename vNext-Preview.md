@@ -20,7 +20,7 @@ _Please read all instructions before installing._
 
 ### Installing
 To install the preview:
-1. Download and extract Roslyn_CSharp_8_Preview.zip [[latest 05/04/18]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_CSharp_8_Preview_05042018.zip)
+1. Download and extract Roslyn_CSharp_8_Preview.zip [[latest 05/04/18]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_CSharp_8_Preview_05042018.2.zip)
 2. Close all instances of Visual Studio
 3. From cmd.exe, run .\install.bat from the zip root
 
