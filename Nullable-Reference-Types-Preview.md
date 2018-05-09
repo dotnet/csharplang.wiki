@@ -22,7 +22,7 @@ _Please read all instructions before installing._
 
 ### Installing
 To install the preview:
-1. Download and extract Roslyn_Nullable_References_Preview.zip [[latest 05/07/18]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_05072018.zip)
+1. Download and extract Roslyn_Nullable_References_Preview.zip [[latest 05/07/18]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_05072018.2.zip)
 2. Close all instances of Visual Studio
 3. From cmd.exe, run .\install.bat from the zip root
 
