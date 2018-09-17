@@ -143,6 +143,19 @@ We will investigate recognizing common initialization patterns to avoid unnecess
 ## Changes from 05/14/18 build
 [[05/14/18]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_05142018.zip)
 
+### Turning the feature on
+The feature is no longer on by default. To better reflect the design of feature as we intend to ship it, it is necessary to add the `[System.Runtime.CompilerServices.NonNullTypes]` attribute in the user code to activate the feature and the new warnings. Without the attribute, warnings are produced if you use the `?` annotation on a reference type, or the suppression operator (`!`).
+The attribute can be added on the module (`[module: NonNullTypes]`) as well as on types.
+This attribute is synthesized by the compiler, so it doesn't need to be declared or referenced.
+
+### `class?` constraint
+In a `NonNullTypes(true)` context, the `class` constraint now means the type parameter is a non-nullable reference type.
+If you want to relax this constraint, you can use the new `class?` constraint.
+
+### `T?`
+The `?` annotation can only be used on a type parameter that is known to be a value type (via `struct` constraint) or a reference type (via `class` constraint or a non-nullable reference type constraint, such as `where T : Base`).
+
+### Annotation attributes
 TODO
 
 ## Changes from 03/06/18 build
