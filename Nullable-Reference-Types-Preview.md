@@ -57,12 +57,6 @@ We use email so that your feedback is a conversation between you and us at Micro
 ### Microsoft.CodeAnalysis.Compilers NuGet package conflict
 Referencing a Microsoft.CodeAnalysis.Compilers NuGet package directly in the project is not supported and may result in build errors reported for the .targets file.
 
-### Enabling nullability warnings
-The feature design envisions a separate compiler switch to enable warnings related to nullability. In the prototype, the Nullable Reference Types feature is tied to the C# language version and is enabled automatically with the default or latest version of the preview compiler (C# 8.0). To disable the feature use an explicit language version.
-```
-csc.exe -langversion:7.2 Legacy.cs
-```
-
 ### IntelliSense display
 Intellisense displays the declared nullability rather than the nullability inferred from flow analysis.
 
@@ -110,30 +104,15 @@ var (x, y) = tuple; // (string, string)
 x.ToString();       // no warning
 ```
 
-### Out var
-Out var locals are treated as non-nullable regardless of the corresponding parameter declaration.
-```c#
-void TryGet(out string? s) => s = null;
-TryGet(out var t); // string with null assignment warning
-int n = t.Length;  // no warning
-```
-
 ### Type patterns
-Flow analysis does not infer nullability of operand in `is Type` patterns.
+Flow analysis does not infer nullability of operand in the case patterns of a `switch`.
 ```c#
 object? obj = F();
-if (obj is string str)
+switch (obj)
 {
-    obj.ToString(); // unnecessary warning: may be null
-}
-```
-
-### Type parameters
-`T?` should be reported as an error unless `T` is constrained to a value type or reference type.
-```c#
-class C<T>
-{
-    T? F; // should report error: T is unconstrained
+    case string s:
+        obj.ToString(); // unnecessary warning: may be null
+        break;
 }
 ```
 
@@ -152,12 +131,19 @@ The caller is forced to check `value` before derefencing, even if `TryGetValue` 
 **A:** We are investigating allowing annotations on methods that describe simple relationships between parameters and return value with respect to `null` values.
 The compiler could use those annotations when analyzing the calling code.
 
+In the short-term, a few common methods such as `IsNullOrEmpty` and `Debug.Assert` are specially recognized by the compiler to simulate this behavior.
+
 ### Warnings for initialized fields
 **Q:** Why are warnings reported for fields that are initialized indirectly by the constructor, or outside the constructor?
 
 **A:** The compiler recognizes fields assigned explicitly in the current constructor only, and warns for other fields declared as non-nullable.
 That ignores other ways fields may be initialized such as factory methods, helper methods, property setters, and object initializers.
 We will investigate recognizing common initialization patterns to avoid unnecessary warnings.
+
+## Changes from 05/14/18 build
+[[05/14/18]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_05142018.zip)
+
+TODO
 
 ## Changes from 03/06/18 build
 [[03/06/18]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_March_2018.zip)
