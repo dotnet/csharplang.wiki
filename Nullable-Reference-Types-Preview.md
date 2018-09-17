@@ -34,7 +34,8 @@ Before upgrading Visual Studio to a later version, uninstall the extensions usin
 
 _Installing or uninstalling directly from Visual Studio (or double-clicking on the individual .vsix files) is not supported. There are dependencies between the extensions and the scripts are necessary to ensure the extensions are installed and uninstalled in order._
 
-To activate the feature on a project you should add `[module: System.Runtime.CompilerServices.NonNullTypes]` in any of the source files. Individual types can be marked with `[System.Runtime.CompilerServices.NonNullTypes]` to only get non-null reference types and corresponding warnings in those types.
+To activate the feature on a project you should add `[module: System.Runtime.CompilerServices.NonNullTypes]` in any of the source files. 
+Individual types can be marked with `[NonNullTypes]` to only get non-null reference types and corresponding warnings in those types. You can also use `[NonNullTypes(false)]` to turn the feature off in parts of your program.
 
 ### Uninstalling
 To uninstall the preview:
