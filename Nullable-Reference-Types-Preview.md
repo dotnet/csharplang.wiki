@@ -148,15 +148,52 @@ The feature is no longer on by default. To better reflect the design of feature 
 The attribute can be added on the module (`[module: NonNullTypes]`) as well as on types.
 This attribute is synthesized by the compiler, so it doesn't need to be declared or referenced.
 
-### `class?` constraint
+### Nullability in constraints
 In a `NonNullTypes(true)` context, the `class` constraint now means the type parameter is a non-nullable reference type.
 If you want to relax this constraint, you can use the new `class?` constraint.
+Nullability of constraints is now enforced (although not in declarations yet). So `[NonNullTypes] class C<T> where T : class { }` cannot be used in executable code such as `C<string?> local = new C<string?>();`.
 
 ### `T?`
 The `?` annotation can only be used on a type parameter that is known to be a value type (via `struct` constraint) or a reference type (via `class` constraint or a non-nullable reference type constraint, such as `where T : Base`).
 
 ### Annotation attributes
-TODO
+The following attributes are recognized and affect nullability analysis:
+- `[AssertsTrue]` (illustrated by `Debug.Assert`)
+- `[AssertsFalse]` (illustrated by `Assert.False` in test frameworks)
+- `[EnsuresNotNull]` (for a parameter of a method that throws if that parameter is null)
+- `[NotNullWhenTrue]` (useful for the `out` parameter in `TryGetValue` methods)
+- `[NotNullWhenFalse]` (illustrated by `string.IsNullOrEmpty`)
+
+```C#
+namespace System.Runtime.CompilerServices
+{
+    [AttributeUsage(AttributeTargets.Parameter, AllowMultiple = false)]
+    public class AssertsTrueAttribute : Attribute
+    {
+        public AssertsTrueAttribute () { }
+    }
+    [AttributeUsage(AttributeTargets.Parameter, AllowMultiple = false)]
+    public class AssertsFalseAttribute : Attribute
+    {
+        public AssertsFalseAttribute () { }
+    }
+    [AttributeUsage(AttributeTargets.Parameter, AllowMultiple = false)]
+    public class EnsuresNotNullAttribute : Attribute
+    {
+        public EnsuresNotNullAttribute() { }
+    }
+    [AttributeUsage(AttributeTargets.Parameter, AllowMultiple = false)]
+    public class NotNullWhenFalseAttribute : Attribute
+    {
+        public NotNullWhenFalseAttribute() { }
+    }
+    [AttributeUsage(AttributeTargets.Parameter, AllowMultiple = false)]
+    public class NotNullWhenTrueAttribute : Attribute
+    {
+        public NotNullWhenTrueAttribute() { }
+    }
+}
+```
 
 ## Changes from 03/06/18 build
 [[03/06/18]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_March_2018.zip)
