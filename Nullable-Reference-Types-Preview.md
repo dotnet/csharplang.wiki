@@ -4,7 +4,7 @@ Welcome to the preview implementation of C# Nullable Reference Types!
 
 Nullable reference types are a feature currently planned for C# 8.0. It is introduced in [this post on the .NET Blog](https://aka.ms/csharp8preview).
 
-The preview installs on top of Visual Studio 2017 15.5 - 15.7. We would love for you to [install](#installation-instructions) it and try it out on existing and new code, then [tell us what you think](#feedback)!
+The preview installs on top of Visual Studio 2017 15.5 - 15.8. We would love for you to [install](#installation-instructions) it and try it out on existing and new code, then [tell us what you think](#feedback)!
 
 You can also try the C# Nullable Reference Types preview on [SharpLab](https://sharplab.io/#v2:EYLgZgpghgLgrgJwgZwLQDk4BstWFiAJQkiQDsBjCAFQE8AHFAGhhAEssmATEAagB8AAgAYABIICMAbgCwAKEEBmcQCZRAYVEBveaL3jlggCyiAsgAoAlNt367tvQF95joA=).
 
@@ -22,17 +22,19 @@ _Please read all instructions before installing._
 
 ### Installing
 To install the preview:
-1. Download and extract Roslyn_Nullable_References_Preview.zip [[latest 05/14/18]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_05142018.zip)
+1. Download and extract Roslyn_Nullable_References_Preview.zip [[latest 09/11/18]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_09112018.zip)
 2. Close all instances of Visual Studio
 3. From cmd.exe, run .\install.bat from the zip root
 
 The script will install experimental versions of the Roslyn extensions for Visual Studio, replacing the existing Roslyn extensions.
 The extensions will be installed to the default hive of Visual Studio.
 
-_The extensions are supported on Visual Studio 15.5, 15.6, and 15.7 only.
+_The extensions are supported on Visual Studio 15.5, 15.6, 15.7, and 15.8 only.
 Before upgrading Visual Studio to a later version, uninstall the extensions using the uninstall.bat script._
 
 _Installing or uninstalling directly from Visual Studio (or double-clicking on the individual .vsix files) is not supported. There are dependencies between the extensions and the scripts are necessary to ensure the extensions are installed and uninstalled in order._
+
+To activate the feature on a project you should add `[module: System.Runtime.CompilerServices.NonNullTypes]` in any of the source files. Individual types can be marked with `[System.Runtime.CompilerServices.NonNullTypes]` to only get non-null reference types and corresponding warnings in those types.
 
 ### Uninstalling
 To uninstall the preview:
