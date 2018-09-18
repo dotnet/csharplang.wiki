@@ -20,6 +20,10 @@ _Please note: The preview is pre-release software. The features and behavior may
 
 _Please read all instructions before installing._
 
+### Known installation issue
+The latest preview which we just shared (mid-September) [does not install on 15.8.4](https://github.com/dotnet/roslyn/issues/29987). We are investigating and will be fixing as soon as possible.
+Sorry for the inconvenience.
+
 ### Installing
 To install the preview:
 1. Download and extract Roslyn_Nullable_References_Preview.zip [[latest 09/11/18]](https://roslyninfra.blob.core.windows.net/compilers/nonnull/Roslyn_Nullable_References_Preview_09112018.zip)
