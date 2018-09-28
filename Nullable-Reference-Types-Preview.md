@@ -2,7 +2,7 @@
 
 Welcome to the preview implementation of C# Nullable Reference Types!
 
-Nullable reference types are a feature currently planned for C# 8.0. It is introduced in [this post on the .NET Blog](https://aka.ms/csharp8preview).
+Nullable reference types are a feature currently planned for C# 8.0. It is introduced in [this post on the .NET Blog](https://aka.ms/csharp8preview). It is specified in more details in this [feature speclet](https://github.com/dotnet/roslyn/blob/features/NullableReferenceTypes/docs/features/nullable-reference-types.md).
 
 The preview installs on top of Visual Studio 2017 15.5 - 15.8. We would love for you to [install](#installation-instructions) it and try it out on existing and new code, then [tell us what you think](#feedback)!
 
