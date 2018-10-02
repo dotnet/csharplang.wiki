@@ -21,8 +21,7 @@ _Please note: The preview is pre-release software. The features and behavior may
 _Please read all instructions before installing._
 
 ### Known installation issue
-The latest preview which we just shared (mid-September) [does not install on 15.8.4 or 15.8.5](https://github.com/dotnet/roslyn/issues/29987). We are investigating and will be fixing as soon as possible.
-Sorry for the inconvenience.
+The latest preview which we just shared (mid-September) [does not install on 15.8.4 or 15.8.5](https://github.com/dotnet/roslyn/issues/29987). This was fixed in 15.8.6.
 
 ### Installing
 To install the preview:
