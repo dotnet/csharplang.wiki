@@ -57,6 +57,11 @@ We use email so that your feedback is a conversation between you and us at Micro
 
 ## Known issues
 
+Some of the most salient issues are described below. See the [complete list](https://github.com/dotnet/roslyn/issues?q=is%3Aopen+is%3Aissue+label%3A%22New+Language+Feature+-+Nullable+Reference+Types%22) for more information.
+
+### `is` pattern incorrectly affects nullability
+`Debug.Assert(x != null); if (!(x is Type)) { x.ToString(); /* incorrect warning */ }`
+
 ### Microsoft.CodeAnalysis.Compilers NuGet package conflict
 Referencing a Microsoft.CodeAnalysis.Compilers NuGet package directly in the project is not supported and may result in build errors reported for the .targets file.
 
